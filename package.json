@@ -1,0 +1,23 @@
+{
+  "name": "yolo-leveling-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/mobile",
+    "packages/game-engine"
+  ],
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  },
+  "scripts": {
+    "mobile:start": "npm run start --workspace apps/mobile",
+    "mobile:android": "npm run android --workspace apps/mobile",
+    "mobile:ios": "npm run ios --workspace apps/mobile",
+    "mobile:lint": "npm run lint --workspace apps/mobile",
+    "mobile:typecheck": "npm run typecheck --workspace apps/mobile",
+    "engine:typecheck": "npm run typecheck --workspace packages/game-engine",
+    "typecheck": "npm run engine:typecheck && npm run mobile:typecheck",
+    "lint": "npm run mobile:lint",
+    "test": "npm run test --workspace packages/game-engine",
+    "migration:validate": "npx supabase db lint"
+  }
+}
