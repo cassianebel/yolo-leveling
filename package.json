@@ -9,6 +9,12 @@
     "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
   },
   "scripts": {
+    "mobile:ios:simulator": "EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 npm run mobile:ios",
+    "mobile:ios:device": "npm run ios --workspace apps/mobile -- --device",
+    "mobile:android:emulator": "EXPO_PUBLIC_SUPABASE_URL=http://10.0.2.2:54321 npm run mobile:android",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:status": "supabase status",
     "mobile:start": "npm run start --workspace apps/mobile",
     "mobile:android": "npm run android --workspace apps/mobile",
     "mobile:ios": "npm run ios --workspace apps/mobile",
@@ -19,5 +25,10 @@
     "lint": "npm run mobile:lint",
     "test": "npm run test --workspace packages/game-engine",
     "migration:validate": "npx supabase db lint"
+  },
+  "devDependencies": {
+    "expo-router": "~58.1.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   }
 }

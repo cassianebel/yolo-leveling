@@ -36,7 +36,7 @@ Relevant architecture: TA-003 through TA-005.
 
 Validation: clean install, typecheck, lint, and workspace test discovery.
 
-### T-002. Configure development environments
+### ✅ T-002. Configure development environments
 
 Create isolated local, staging, and production Supabase configuration. Configure Expo iPhone and Android development builds and environment-specific mobile variables.
 
