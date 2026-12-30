@@ -21,9 +21,10 @@
     "mobile:lint": "npm run lint --workspace apps/mobile",
     "mobile:typecheck": "npm run typecheck --workspace apps/mobile",
     "engine:typecheck": "npm run typecheck --workspace packages/game-engine",
-    "typecheck": "npm run engine:typecheck && npm run mobile:typecheck",
+    "backend:typecheck": "tsc -p supabase/functions/tsconfig.json",
+    "typecheck": "npm run engine:typecheck && npm run mobile:typecheck && npm run backend:typecheck",
     "lint": "npm run mobile:lint",
-    "test": "npm run test:unit && npm run test:mobile",
+    "test": "npm run test:unit && npm run test:mobile && npm run test:diagnostics",
     "test:mobile": "npm run test --workspace apps/mobile",
     "test:unit": "npm run test --workspace packages/game-engine",
     "test:unit:watch": "npm run test:watch --workspace packages/game-engine",
@@ -36,7 +37,8 @@
     "test:backend": "npm run migration:validate && npm run test:integration && npm run test:db",
     "test:ci": "npm run typecheck && npm run lint && npm test && npm run test:backend",
     "test:e2e": "npm run test:e2e:syntax && npm run test:e2e:ios && npm run test:e2e:android",
-    "test:all": "npm run test:ci && npm run test:e2e"
+    "test:all": "npm run test:ci && npm run test:e2e",
+    "test:diagnostics": "node --test tests/diagnostics/*.test.mjs"
   },
   "devDependencies": {
     "expo-router": "~58.1.2",
