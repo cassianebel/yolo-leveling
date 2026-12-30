@@ -59,7 +59,7 @@ Relevant architecture: TA-025.
 
 Validation: each test layer runs independently and through a documented root command.
 
-### T-004. Add logging, crash reporting, and privacy-safe diagnostics
+### ✅ T-004. Add logging, crash reporting, and privacy-safe diagnostics
 
 Add structured backend logging and targeted mobile crash reporting. Add allowlists that exclude email addresses, verification codes, authentication tokens, and raw gameplay payloads.
 
