@@ -44,7 +44,7 @@ Relevant architecture: TA-026.
 
 Validation: local app and staged app run against separate Supabase environments; production credentials are not present in the mobile bundle.
 
-### T-003. Add the test toolchain
+### ✅ T-003. Add the test toolchain
 
 Add:
 

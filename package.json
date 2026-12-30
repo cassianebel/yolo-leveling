@@ -23,8 +23,20 @@
     "engine:typecheck": "npm run typecheck --workspace packages/game-engine",
     "typecheck": "npm run engine:typecheck && npm run mobile:typecheck",
     "lint": "npm run mobile:lint",
-    "test": "npm run test --workspace packages/game-engine",
-    "migration:validate": "npx supabase db lint"
+    "test": "npm run test:unit && npm run test:mobile",
+    "test:mobile": "npm run test --workspace apps/mobile",
+    "test:unit": "npm run test --workspace packages/game-engine",
+    "test:unit:watch": "npm run test:watch --workspace packages/game-engine",
+    "test:integration": "node --test tests/integration/*.test.mjs",
+    "test:db": "supabase test db",
+    "test:e2e:ios": "maestro --platform ios test -e APP_ID=com.cassianebel.yolo-leveling .maestro/home.yaml",
+    "test:e2e:android": "maestro --platform android test -e APP_ID=com.cassianebel.yololeveling .maestro/home.yaml",
+    "test:e2e:syntax": "maestro check-syntax .maestro/home.yaml",
+    "migration:validate": "supabase db lint --schema public --fail-on error",
+    "test:backend": "npm run migration:validate && npm run test:integration && npm run test:db",
+    "test:ci": "npm run typecheck && npm run lint && npm test && npm run test:backend",
+    "test:e2e": "npm run test:e2e:syntax && npm run test:e2e:ios && npm run test:e2e:android",
+    "test:all": "npm run test:ci && npm run test:e2e"
   },
   "devDependencies": {
     "expo-router": "~58.1.2",
