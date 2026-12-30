@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "YOLO Leveling"
+    timeout: 15000
