@@ -55,7 +55,7 @@ The interface prioritizes clarity, accessibility, and usability while maintainin
 These requirements specify externally observable behavior for the YOLO Leveling application. They describe **what** the application must do, independent of its implementation.
 
 - **MUST** identifies required behavior within the specified scope.
-- **MVP** identifies required P0 behavior under the reconciled MVP Scope v0.21 (including MVP-021) or an approved foundational technical decision. All 160 requirements in this section are in scope for MVP; deferred feature priorities are documented in the MVP backlog.
+- **MVP** identifies required P0 behavior under the reconciled [MVP Scope](mvp-scope.md) (including MVP-021) or an approved foundational technical decision. All 160 requirements in this section are in scope for MVP; deferred feature priorities are documented in the MVP backlog.
 - Requirement identifiers are stable. References to GM, GD, UX, MVP and TA decisions refer to the source documents listed at the end of this section.
 - When documents differ on mechanics, the newer Game Design Document governs. Unresolved decisions are listed separately rather than treated as requirements.
 
@@ -280,7 +280,7 @@ For current skill level `L >= 1`:
 | Grandmaster   |          84 |
 | Virtuoso      |         144 |
 
-_Sources: GM-006, GM-041–GM-048; GD-030–GD-031, GD-040; MVP-007, MVP-021. The current title sequence is reconciled in MVP v0.21._
+_Sources: GM-006, GM-041–GM-048; GD-030–GD-031, GD-040; MVP-007, MVP-021. See [MVP Scope](mvp-scope.md) for the current title sequence._
 
 ### 10. Character ranks and promotions
 
@@ -448,8 +448,8 @@ Approved deferred features belong in the separate MVP backlog and future specifi
 
 ### Source documents
 
-- YOLO_Leveling_Game_Design_Document_v0.146.md — December 21, 2026 (confirmed mechanics and newer UX decisions).
-- YOLO_Leveling_MVP_Scope_v0.21.md — December 25, 2026 (reconciled P0 scope, deferred backlog and implementation increments).
-- YOLO_Leveling_Technical_Architecture_v0.30.md — approved user-visible authentication, privacy, offline and gameplay integrity behavior.
+- [Game Design Document](game-design.md) — December 21, 2026 (confirmed mechanics and newer UX decisions).
+- [MVP Scope](mvp-scope.md) — December 25, 2026 (reconciled P0 scope, deferred backlog and implementation increments).
+- [Technical Architecture](technical-architecture.md) — approved user-visible authentication, privacy, offline and gameplay integrity behavior.
 
-**Reconciliation notes:** MVP v0.21 adopts the GDD v0.146 skill mastery titles (Student at level 7 and Apprentice at level 14) and confirms P0 scope for attribute ranks, corresponding constellation stages and basic celebrations, immediate quest-completion undo, constellation-first Status, attribute detail tabs and essential attribute history graph and timeline with approved periods and filters. Elaborate attribute rank and constellation animations remain P2. GDD confirms permanent character XP and permanent earned character ranks, permanent skills and mastery, and permanent attribute ranks/constellation stages, while numerical attribute XP and levels are subject to decay. Permanence applies after an available immediate quest undo has ended. No new game mechanics or balancing values are introduced. Requirement IDs FR-001 through FR-160 remain stable.
+**Reconciliation notes:** The MVP scope adopts the game design’s skill mastery titles (Student at level 7 and Apprentice at level 14) and confirms P0 scope for attribute ranks, corresponding constellation stages and basic celebrations, immediate quest-completion undo, constellation-first Status, attribute detail tabs and essential attribute history graph and timeline with approved periods and filters. Elaborate attribute rank and constellation animations remain P2. GDD confirms permanent character XP and permanent earned character ranks, permanent skills and mastery, and permanent attribute ranks/constellation stages, while numerical attribute XP and levels are subject to decay. Permanence applies after an available immediate quest undo has ended. No new game mechanics or balancing values are introduced. Requirement IDs FR-001 through FR-160 remain stable.

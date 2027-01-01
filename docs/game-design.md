@@ -2,7 +2,6 @@
 
 ## Game Design Document / Mechanics Decision Log
 
-**Version:** 0.146  
 **Date:** December 21, 2026  
 **Rank rules amended January 1, 2027**
 **Status:** Living document
@@ -88,7 +87,7 @@ The system suggests a quest difficulty when a relevant recommendation is availab
 
 Descriptive guidance for the six difficulty tiers will be defined separately to support consistent, personally meaningful ratings.
 
-**Revision (v0.11):** Replaces the exclusively player-determined difficulty model confirmed in v0.10 with the incremental system-suggested, player-adjustable model.
+The current model replaces the earlier player-only approach with suggestions that players can adjust.
 
 ### GM-013 | XP rewards per difficulty tier
 

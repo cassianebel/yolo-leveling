@@ -2,12 +2,12 @@
 
 ## 1. Purpose and scope
 
-This plan defines acceptance criteria for the 160 MVP functional requirements FR-001 through FR-160 in `spec.md`. It verifies externally observable behavior, not a particular implementation.
+This plan defines acceptance criteria for the 160 MVP functional requirements FR-001 through FR-160 in the [Functional Specification](specification.md). It verifies externally observable behavior, not a particular implementation.
 
 - All requirements are MVP/P0 unless the requirement itself states otherwise.
 - “Pass” means the player-visible result, persisted state, and subsequent behavior all agree.
 - Tests should cover successful, invalid, boundary, retry, timezone, offline, and undo cases where relevant.
-- Open requirements listed in `spec.md` are excluded until they are clarified and receive final acceptance criteria.
+- Open requirements listed in the [Functional Specification](specification.md) are excluded until they are clarified and receive final acceptance criteria.
 
 ## 2. Test environment and baseline
 
@@ -21,7 +21,27 @@ This plan defines acceptance criteria for the 160 MVP functional requirements FR
   - Skill XP step: `25 + 5 * (L - 1)`; cumulative threshold: `25 * (L - 1) + 2.5 * (L - 1) * (L - 2)`.
   - Attribute grace period: `min(90, 14 + (L - 1))` days.
   - Attribute daily decay: `2.5% * (50 + 10 * (L - 1))` XP.
-- Stop and report unresolved-boundary differences described in `spec.md` rather than inventing requirements.
+- Stop and report unresolved-boundary differences described in the [Functional Specification](specification.md) rather than inventing requirements.
+
+### Increment checks
+
+Use the [MVP roadmap](mvp-scope.md#mvp-020--development-increments-and-implementation-order) for scope and the [implementation checklist](../plan.md) for tasks. The ranges below identify the primary checks for each increment. For features delivered in stages, record which behavior was tested and leave later checks open until implemented.
+
+| Increment | Primary requirements | What to demonstrate |
+| --- | --- | --- |
+| 1. Awakening | FR-001–012, 013–015 (simple one-time scope), 036, 041–047, 055–083 (initial progression), 130, 142, 153–160 as applicable | On iPhone and Android builds using local Supabase, sign in, create a character and finish a quest. Verify atomic character and attribute XP, one award under concurrent retries, no changes after failure and full immediate undo. See TA-030 in the [architecture](technical-architecture.md). |
+| 2. Discipline | FR-014–035, 037–040, 048–077, 147, 156–158 | Exercise repeatable and recurring quests, targets, partial progress, deadlines, reassessment, weights, decay and recovery across local period boundaries. Verify offline reads, reconnect and undo of maintenance and recurrence effects. |
+| 3. Mastery | FR-084–092, 041–046 | Verify skill selection, full parent XP allocation, mastery progression, skill views, achievement evaluation and undo. |
+| 4. Conquest | FR-101–115 | Verify custom and template campaigns, exclusive membership, equal weighting, completion summaries, archive, restore, deletion and undo. Resolve open calculation rules before acceptance. |
+| 5. Ascension | FR-093–100, 148–149 | Complete the campaign and level requirements in either order or together. Check reminders, exactly one promotion, no carryover, retry and restoration of rank and campaign credit on undo. |
+| 6. Discovery | FR-116–123 | Verify hidden achievements, automatic unlocks, rarity badges, collection totals, celebrations and undo. |
+| 7. Purpose | FR-017–025, 124–129 | Verify vision history, priorities, template search and customization, saved choices and recommendation order against approved content. |
+| 8. Legacy | FR-006, 132, 135–147 | Verify profile and lifetime statistics, level and activity charts, period selectors, attribute detail tabs and filtered history against original records. |
+| 9. Immersion | FR-008–009, 011–012, 130–134, 141, 148–152, 160 | Verify navigation, constellation stages, onboarding, messages, preferences, accessibility, reduced motion, account export, deletion and retention disclosures. Run the full release suite. |
+
+Before merging or promoting an increment, record pass/fail results for its implemented requirements. Run strict type checks, lint, domain tests, integration tests, mobile component tests and relevant end-to-end flows on iPhone and Android. Exercise the applicable scenarios in section 5.
+
+For gameplay changes, check authorization, cross-account isolation, direct-write restrictions, payload validation, concurrency, duplicate submissions, rollback and undo. Verify migrations against an existing test database and confirm that rule or configuration changes preserve historical outcomes. Complete the transaction, history, undo and security checks before another increment depends on that behavior.
 
 ## 3. Acceptance criteria
 

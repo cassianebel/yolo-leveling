@@ -1,5 +1,23 @@
 # Development Environment
 
+## Repository layout
+
+Run workspace commands from the repository root. It contains the shared npm manifests, lockfile, base TypeScript configuration and [implementation checklist](../plan.md).
+
+| Path | Responsibility |
+| --- | --- |
+| `apps/mobile/src/app/` | Expo Router layouts and route entries |
+| `apps/mobile/src/lib/` | Shared mobile integrations |
+| `packages/game-engine/src/domain/` | Typed gameplay modules and their unit tests |
+| `supabase/functions/` | Edge Functions and shared backend helpers |
+| `supabase/migrations/` and `supabase/seed/` | Ordered SQL changes and deterministic development fixtures |
+| `.github/workflows/` | Automated checks |
+| `docs/` | Design, requirements, architecture and operating guides |
+
+As features grow, group mobile code under `src/features/` by account, quests, skills, campaigns and profile. Suggested shared folders include `components/`, `design/`, `api/`, `cache/`, `forms/` and `providers/`. Keep route entries thin.
+
+Keep gameplay concepts in domain modules. Add engine folders for configuration, commands, events, replay, validation and shared types when needed. Mobile screens call API clients. Server commands coordinate the shared engine and persistence. The engine stays independent of React Native, navigation and Supabase.
+
 ## Prerequisites
 
 - Node.js 24 (see .nvmrc)

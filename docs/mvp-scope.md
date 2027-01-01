@@ -1,8 +1,8 @@
 # YOLO LEVELING — MVP Scope and Feature Prioritization
 
-Version 0.21 | December 25, 2026
+Originally dated December 25, 2026
 
-Companion to Game Design Document v0.146, Technical Architecture v0.30, and the Functional Requirements specification. Scope decisions determine implementation timing, not changes to approved game mechanics. This revision preserves earlier P0 commitments and deferred priorities unless explicitly amended.
+Companion to the [Game Design Document](game-design.md), [Technical Architecture](technical-architecture.md) and [Functional Specification](specification.md). Scope decisions determine implementation timing, not changes to approved game mechanics. This revision preserves earlier P0 commitments and deferred priorities unless explicitly amended.
 
 ## Priority framework
 
@@ -340,7 +340,7 @@ Approved option B: playable evolutionary increments. Each increment delivers a u
 
 Introduce supporting functionality, including historical data preservation, basic progression feedback, applicable undo effects, and the approved privacy/security safeguards as soon as the relevant gameplay systems are implemented. Use basic visual representations during early increments and complete approved visual stages and navigation by public release. The revised sequencing is an implementation-planning recommendation based on the approved scope; it does not require waiting until the listed increment to implement any capability. Recommendations remain within approved P0 scope (existing templates based on attribute priorities). All P0 commitments must be satisfied by the end of increment 9; this roadmap is not a detailed acceptance checklist or schedule.
 
-## MVP-021 — Scope reconciliation with GDD v0.146 and TA v0.30
+## MVP-021 — Scope reconciliation with game design and technical architecture
 
 ### Clarifications to existing scope and approved supporting behavior
 
@@ -362,4 +362,4 @@ The above launch-scope decisions are approved. Prior P0 commitments and existing
 
 ## Planning status
 
-MVP-001–MVP-021 are approved. MVP scope and implementation priorities are reconciled with GDD v0.146 and TA v0.30. The Functional Requirements specification uses the corresponding scope. No additional mechanics are approved by this revision.
+MVP-001–MVP-021 are approved. MVP scope and implementation priorities are reconciled with game design and technical architecture. The Functional Requirements specification uses the corresponding scope. No additional mechanics are approved by this revision.

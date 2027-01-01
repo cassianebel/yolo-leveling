@@ -1,12 +1,14 @@
-# YOLO Leveling — Implementation Plan
+# YOLO Leveling — Implementation Checklist
 
 ## Purpose
 
-This document converts `spec.md` and `test_plan.md` into an ordered implementation backlog. It supersedes `implementation_plan.md` as the task-level execution plan.
+Use this checklist for tasks and completion status. The [MVP roadmap](docs/mvp-scope.md#mvp-020--development-increments-and-implementation-order) groups the work into nine playable increments. Use the [increment checks](docs/test-plan.md#increment-checks) before advancing to the next one.
 
-Requirements are from `spec.md` FR-001 through FR-160. Verification is from `test_plan.md`, including the release-candidate scenarios in sections 5 and 6.
+See the [Game Design Document](docs/game-design.md) for mechanics, [Technical Architecture](docs/technical-architecture.md) for engineering decisions and [Development Environment](docs/development.md) for setup and repository layout.
 
-Open requirements in `spec.md` section 19 are blockers for detailed acceptance work only. Do not invent answers to them or silently expand MVP scope.
+The [Functional Specification](docs/specification.md) defines FR-001 through FR-160. The [Test Plan](docs/test-plan.md) covers acceptance criteria and release scenarios in sections 5 and 6.
+
+Open requirements in section 19 of the specification block only the affected acceptance work. Do not invent answers to them or silently expand MVP scope.
 
 ## Working rules
 
@@ -135,19 +137,21 @@ Validation: signed-out and cross-account read/write tests fail; permitted non-au
 
 ### T-009. Implement the authoritative command orchestrator
 
-Implement one typed command path that:
+Use a shared typed contract for the mobile client and Edge Functions. The server combines the typed payload and stable character ID with the authenticated player ID. Persist the durable command ID, payload hash, applicable rule version and authoritative result for retries.
+
+Implement one command path that:
 
 1. Authenticates the caller and derives the player ID server-side.
-2. Validates ownership and quest eligibility.
-3. Validates the payload against Zod-compatible contracts.
-4. Starts a transaction and locks the character row.
-5. Reconciles decay and recurrence.
-6. Rejects reused command IDs with mismatched payload hashes.
-7. Runs required domain handlers.
-8. Persists current state and history atomically.
-9. Returns the authoritative result or an unchanged-state failure.
+2. Checks ownership and permissions and validates required inputs using shared Zod-compatible schemas.
+3. Starts a transaction and locks the character row before reading mutable gameplay state.
+4. Checks for a prior command from this character. Returns the stored result on a matching retry and rejects a reused ID with a different payload.
+5. Reconciles elapsed decay and recurrence for a new command.
+6. Validates quest eligibility against the reconciled state.
+7. Runs required handlers synchronously. Uses typed internal events for secondary effects and keeps all required effects in the transaction.
+8. Persists updated state, history and the command result atomically.
+9. Returns the authoritative result and updated state on success. Rolls back all changes on failure.
 
-Use durable command records and character-level serialization.
+See TA-010 through TA-013 and TA-021 for transaction, time and event handling.
 
 Relevant requirements: FR-153 through FR-155, FR-159.
 
@@ -236,7 +240,7 @@ Validation: invalid weights, missing targets, deadline, and all quest types/meth
 
 ### T-016. Implement quest templates and discovery
 
-Create a starter template library covering all seven attributes and supported quest types/completion methods. Add keyword search, attribute/difficulty filters, priority-based recommendations, template customization, previous difficulty suggestions, and previous/ template weight prepopulation.
+Define a seed format for quest templates. Create a starter template library covering all seven attributes and supported quest types/completion methods. Add keyword search, attribute/difficulty filters, priority-based recommendations, template customization, previous difficulty suggestions, and previous/ template weight prepopulation.
 
 Relevant requirements: FR-017 through FR-025.
 
@@ -403,7 +407,7 @@ Validation: test both orders, simultaneous completion, campaigns started earlier
 
 ### T-032. Implement achievement evaluation and collection
 
-Implement typed achievement evaluators, hidden undiscovered data, seven rarity tiers, automatic unlocking, permanent badges, basic celebrations, and collection totals.
+Store achievement definitions in versioned seed data so content can change independently of engine code. Implement typed achievement evaluators, hidden undiscovered data, seven rarity tiers, automatic unlocking, permanent badges, basic celebrations, and collection totals.
 
 Relevant requirements: FR-116 through FR-123.
 
@@ -463,7 +467,7 @@ Validation: reports retain original XP and dates; no streak, judgment, or compar
 
 ### T-038. Implement system messages and preferences
 
-Generate and persist messages for:
+Use typed event producers to generate and persist messages for:
 
 - Character and attribute advancement
 - Automatic rank advancement and occasional reminders while a campaign is outstanding, including at the level threshold

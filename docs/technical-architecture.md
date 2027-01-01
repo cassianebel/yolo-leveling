@@ -1,6 +1,5 @@
 # YOLO LEVELING — Technical Architecture
 
-Version: 0.30
 Status: Foundational decisions complete; implementation validation pending
 
 ## Purpose
@@ -43,7 +42,7 @@ Evaluate alternatives, trade-offs, implementation effort and suitability for sol
 - Keep gameplay logic and its tests independent of React Native and Expo.
 - Extract additional shared packages only when justified by actual needs.
 - Do not require dedicated monorepo build orchestration initially.
-- Directory details remain pending; package manager approved in TA-005; future web application is not an MVP commitment.
+- See the [repository layout](development.md#repository-layout) for current paths and suggested organization. TA-005 covers workspace tooling. A future web application remains outside MVP scope.
 
 ### TA-005 — Package manager and workspace tooling
 **Approved: A — npm workspaces.**
@@ -180,7 +179,8 @@ Evaluate alternatives, trade-offs, implementation effort and suitability for sol
 **Approved: B — Version-controlled SQL migrations.**
 - Use Supabase CLI, local development database, Git-managed SQL migrations and generated TypeScript database types.
 - Include constraints, indexes, security policies and database functions in migrations; use seed data for repeatable development and testing.
-- Validate production migrations before deployment and preserve existing progression and historical records.
+- Review sequential SQL migrations and test upgrades against a restored, synthetic production-like database before deployment. Keep migration tests independent of formula tests.
+- Preserve existing character, quest, XP, rank, skill, campaign and history records. Keep profile, quest and campaign configuration changes backward compatible. Use deterministic seed data in development and tests.
 - ORM-managed migrations are not adopted; exact schema, deployment workflow and driver remain pending; query builder approach approved in TA-023.
 
 ### TA-023 — Server-side PostgreSQL access
