@@ -115,7 +115,7 @@ Create migrations for:
 - Quests and quest instances
 - Current recurring/partial progress state
 - Completion and XP history
-- Character and attribute rank state
+- Character and attribute rank state, including campaign credit for the current character rank
 - Campaigns and campaign objective progress
 - Achievements
 - Vision and priority history
@@ -158,7 +158,7 @@ Maintain current state and append immutable gameplay history in the same transac
 - Actual completion time
 - Rule/configuration version
 - Quest configuration snapshot
-- Level and rank transitions
+- Level and rank transitions and pre-completion campaign credit for undo
 - Recurrence advancement
 - Campaign changes
 - Achievement unlocks
@@ -259,26 +259,7 @@ Implement:
 
 Primary requirements: FR-084 through FR-092 and related undo/accounting requirements.
 
-### Increment 4 — Ascension
-
-**Goal:** implement character promotion eligibility and completion.
-
-Implement:
-
-- Ten character ranks and thresholds
-- Promotion eligibility
-- Rank-appropriate customized/template promotion quests
-- Promotion completion command
-- Promotion celebration
-- Permanent rank state
-- Ordinary quest and leveling behavior while promotion is pending
-- Undo of promotion ranks and effects
-
-Primary requirements: FR-093 through FR-100.
-
-Resolve the open promotion template and validation details before implementation is complete.
-
-### Increment 5 — Conquest
+### Increment 4 — Conquest
 
 **Goal:** add campaigns and campaign templates.
 
@@ -298,6 +279,18 @@ Implement:
 Primary requirements: FR-101 through FR-115.
 
 Finalize open campaign progress and summary calculation details before the increment exit.
+
+### Increment 5 — Ascension
+
+**Goal:** recognize level progression and ordinary campaign completion together.
+
+- Preserve the ten ranks and their thresholds. Configure one completed campaign per advancement.
+- Count any campaign finished during the current rank, even if started earlier. Keep that credit until promotion. Do not carry excess completions forward.
+- Evaluate both conditions after quest and campaign changes in the same transaction. Automatically award and celebrate one rank when both hold, regardless of order. Continue ordinary leveling while waiting and after Eternal.
+- Show both conditions and issue occasional in-app reminders if the campaign is outstanding, including at the level threshold.
+- Restore previous rank and credit on immediate undo. Preserve earned rank after finality and prevent duplicate awards on retry.
+
+Primary requirements: FR-093 through FR-100, FR-148 and FR-149. Depends on Conquest.
 
 ### Increment 6 — Discovery
 
@@ -390,7 +383,7 @@ Implement message categories with typed event producers:
 
 - Character level advancement
 - Attribute level advancement
-- Promotion eligibility
+- Rank advancement and reminders about outstanding campaign requirements
 - Skill mastery advancement
 - Achievement unlock
 - Campaign completion
@@ -461,7 +454,6 @@ Resolve these items before detailed acceptance testing for the affected incremen
 - Exact recurrence boundaries and timezone transition handling
 - Fractional XP precision and attribute weight rounding
 - Exact decay processing and grace-period boundary behavior
-- Promotion templates and challenge validation
 - Skill editing and deletion behavior
 - Campaign editing, membership changes, and summary calculations
 - Starter template and achievement content
@@ -482,8 +474,8 @@ Recommended execution order:
 4. Awakening
 5. Discipline
 6. Mastery
-7. Ascension
-8. Conquest
+7. Conquest
+8. Ascension
 9. Discovery
 10. Purpose
 11. Legacy

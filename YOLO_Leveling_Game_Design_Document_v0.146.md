@@ -4,6 +4,7 @@
 
 **Version:** 0.146  
 **Date:** December 21, 2026  
+**Rank rules amended January 1, 2027**
 **Status:** Living document
 
 **Purpose:** Record confirmed game mechanics and distinguish them from decisions still to be made.
@@ -360,15 +361,17 @@ Character progression includes named ranks alongside numerical character levels.
 
 ### GM-050 | Rank promotion requirements
 
-Reaching a predetermined character level unlocks a special promotion quest. Completing that quest is required to earn the next named character rank. Character XP and ordinary leveling continue while the promotion quest is pending. No separate attribute-level requirements apply. Promotion quest design is defined in GM-051; challenge structure is defined in GD-029.
+Awakened is the initial rank. To earn each subsequent rank, reach or exceed its character level threshold (GD-028) and complete one ordinary campaign while holding the current rank. Either condition can be met first, or both can be met by the same quest completion. Grant the next rank automatically as soon as both are met. Ordinary quests and leveling continue while a condition is outstanding. No attribute level or special quest is required.
 
-### GM-051 | Promotion quest design
+### GM-051 | Campaign credit toward the next rank
 
-Promotion quests use a hybrid approach: the system suggests challenges, and players may customize suggestions or create their own. Customizable templates followed by dynamic personalized recommendations are a proposed implementation strategy, not a confirmed release plan. Variable challenge structure is defined in GD-029; specific templates and validation rules remain undecided.
+Count a campaign when it finishes, even if the player started it at an earlier rank. Any ordinary campaign qualifies. Once the player has campaign credit, keep it until promotion. Additional completions count toward campaign history but cannot be saved for later ranks. Each promotion starts a fresh requirement. A player above several thresholds advances one rank at a time, with a separate campaign completion for each step. Reaching Eternal requires at least nine completed campaigns.
+
+For example, an Awakened player who finishes a campaign at level 2 becomes a Seeker at level 4. An Awakened player already at level 12 becomes a Seeker on their first campaign completion and needs another campaign completion as a Seeker to reach Pathfinder.
 
 ### GM-052 | Rank permanence
 
-Earned character ranks are permanent. Inactivity, attribute decay and missed quests do not cause demotion or dormant rank status.
+Undoing the triggering quest from the Quest Complete screen restores the previous rank and its campaign credit (GM-069). After that opportunity ends, earned character ranks are permanent. Inactivity, attribute decay and missed quests do not cause demotion or dormant rank status.
 
 ### GM-053 | Campaign structure
 
@@ -388,7 +391,7 @@ Campaign completion provides a celebration and permanent record of accomplishmen
 
 ### GM-057 | Achievements
 
-The game includes built-in achievements that automatically unlock when predetermined conditions are satisfied. Players cannot create custom achievements. Personalized objectives are supported through quests, campaigns and promotion challenges. The diverse achievement library structure is defined in GD-036; individual achievements and unlock conditions remain undecided. Visibility is defined in GM-058 and rewards in GM-059.
+The game includes built-in achievements that automatically unlock when predetermined conditions are satisfied. Players cannot create custom achievements. Personalized objectives are supported through quests and campaigns. The diverse achievement library structure is defined in GD-036; individual achievements and unlock conditions remain undecided. Visibility is defined in GM-058 and rewards in GM-059.
 
 ### GM-058 | Achievement visibility
 
@@ -619,7 +622,7 @@ The Awakening rank system is approved. The ten ranks in ascending order are Awak
 
 ### GD-028 | Character rank progression thresholds
 
-The balanced progression is approved. Awakened is granted at character level 1; subsequent thresholds unlock promotion quests rather than automatically granting ranks (GM-050).
+Awakened is granted at level 1. Each later threshold is the minimum character level for that rank. Promotion also requires one campaign completion during the current rank (GM-050, GM-051).
 
 | Rank | Character level |
 |---|---:|
@@ -636,9 +639,9 @@ The balanced progression is approved. Awakened is granted at character level 1; 
 
 Character leveling remains unlimited. Thresholds avoid the digit 5; the multiples-of-seven alternatives were not selected.
 
-### GD-029 | Promotion quest objectives
+### GD-029 | Showing rank progress
 
-Promotion quests use a variable challenge structure that becomes increasingly elaborate and meaningful as ranks advance (GM-050, GM-051). Early ranks emphasize individual personal challenges; intermediate ranks emphasize multi-part challenges requiring sustained effort; advanced ranks emphasize significant personal milestones or transformative projects. The system suggests rank-appropriate challenges, and players may customize suggestions or create their own. Specific rank group boundaries, templates and validation rules remain undecided.
+Show both requirements from the start of each rank, including campaign progress (0/1 or 1/1). While the campaign is outstanding, give occasional in-app reminders and remind the player when they reach the level threshold. Respect notification preferences. Stop reminders for that rank once the campaign is complete. Celebrate each promotion once. At Eternal, hide next-rank requirements and reminders while ordinary progression continues.
 
 ### GD-030 | Skill mastery milestones
 
@@ -730,7 +733,7 @@ A hybrid RPG character profile is approved (GM-073). It combines traditional RPG
 
 ### GD-049 | Notification philosophy
 
-Progression and actionable reminders are approved (GM-076). Notifications cover character and attribute advancement, rank promotion eligibility, skill mastery advancement, achievement unlocks, campaign completion, scheduled quests, approaching deadlines and approaching attribute decay thresholds. Players retain individual push notification category controls. Unsolicited motivational messages and proactive quest recommendation notifications are excluded. Timing, frequency, wording, defaults and permission handling remain pending.
+Progression and actionable reminders are approved (GM-076). Notifications cover character and attribute advancement, rank advancement and outstanding campaign requirements, skill mastery advancement, achievement unlocks, campaign completion, scheduled quests, approaching deadlines and approaching attribute decay thresholds. Players retain individual push notification category controls. Unsolicited motivational messages and proactive quest recommendation notifications are excluded. Timing, frequency, wording, defaults and permission handling remain pending.
 
 ### GD-050 | Attribute rank names
 
@@ -866,7 +869,6 @@ Constellation-first hierarchy is approved. The celestial wheel is the dominant v
 - [ ] Quest scheduling limits, time zone transition reconciliation (GD-020), reconciliation of expired and overdue occurrences and historical weekly reports after weekday changes (GD-019), multi-unit interval alignment and detailed tracking rules (GM-035, GD-014).
 - [ ] Quest template library and priority-based template recommendation rules (GM-034, GD-044).
 - [ ] Skill mastery achievement definitions and celebration visual design (GD-040).
-- [ ] Promotion quest templates, rank group boundaries, validation and recommendation implementation (GM-050, GM-051).
 - [ ] Campaign template library and future personalized campaign recommendation implementation (GD-037).
 - [ ] Campaign celebration visual designs and summary statistical aggregation rules (GD-039), collectible achievements, empty campaigns, moving quests between campaigns, campaign series organization, sequel implementation timing, and associated quest handling during archival, restoration and deletion (GM-053 through GM-056, GM-064 through GM-068), and other supporting mechanics.
 

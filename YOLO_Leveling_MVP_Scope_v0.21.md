@@ -131,21 +131,15 @@ Mastery achievement badges are P0 under MVP-010. All approved skill XP formulas,
 
 ## MVP-008 — Character ranks and promotions
 
-Approved option B: custom and template-based promotion quests.
-
 ### P0
-- All ten approved character ranks and level thresholds.
-- Level-based promotion eligibility and progress toward the next rank.
-- Custom promotion quests and built-in customizable promotion challenge templates.
-- Different challenge structures based on rank.
-- Rank advancement upon promotion quest completion, permanent earned ranks and basic promotion celebrations.
+- Start at Awakened and retain all ten ranks and existing level thresholds.
+- Automatically grant the next rank when the player meets its level threshold and completes one ordinary campaign during the current rank, in either order. No separate promotion quest is required.
+- Count campaigns by completion, including those started earlier. Advance sequentially and clear campaign credit on promotion. Excess completions do not carry forward.
+- Show both requirements and give occasional in-app reminders while the campaign is outstanding, including at the level threshold. Ordinary quests and leveling continue.
+- Celebrate promotions and include rank and campaign credit in immediate quest undo. Earned ranks are permanent after that window.
 
 ### Later implementation (see approved backlog)
-- Dynamically generated promotion challenges.
-- Advanced personalized recommendations.
 - Elaborate promotion animations.
-
-All approved rank thresholds and promotion mechanics remain unchanged. Specific templates and validation rules remain open.
 
 ## MVP-009 — Campaigns
 
@@ -271,8 +265,8 @@ Profile information is progressively disclosed through the approved Status and d
 Approved option A: in-app messages only.
 
 ### P0
-- Character and attribute level advancement, rank promotion eligibility, skill mastery advancement, achievement unlocks and campaign completion.
-- Difficulty reassessment prompts, approaching attribute decay warnings, quest and deadline reminders within the app.
+- Character and attribute level advancement, rank advancement, skill mastery advancement, achievement unlocks and campaign completion.
+- Difficulty reassessment prompts, approaching attribute decay warnings, quest and deadline reminders, and occasional reminders about the campaign needed for the next rank.
 - Persistent in-app message center and notification category preferences.
 
 ### Later implementation (see approved backlog)
@@ -289,7 +283,7 @@ Approved option B: complete hybrid dashboard with simplified presentation.
 - All seven attributes with progression and decay indicators.
 - Today's quests, available quests and completion progress.
 - Active campaigns and completion percentages.
-- Actionable system warnings, reminders and promotion eligibility.
+- Actionable system warnings, reminders and progress toward both rank requirements.
 - Recent achievements, promotions and mastery advancements.
 - Quick actions to create quests, record progress and complete quests.
 - Status as the default launch destination, with persistent primary destinations Status, Quests, Log, Skills and Campaigns. Log is a central quick action (UX-001–UX-003).
@@ -311,7 +305,7 @@ Approved option C: balanced, player-value-driven prioritization. Balance practic
 |---|---|---|---|
 | Quests | Advanced recurrence intervals, overdue retention, recurrence endpoints, custom week start | Advanced scheduling configurations | Timers, wearables and automatic activity detection (candidates only) |
 | Attribute weights | Cross-quest history-based recommendations | Advanced rule-based recommendations | AI-powered recommendations |
-| Progression and skills | Enhanced basic celebrations | Detailed skill analytics beyond MVP-013, advanced decay visualizations, elaborate mastery, promotion, attribute rank and constellation animations | Dynamically generated promotion challenges |
+| Progression and skills | Enhanced basic celebrations | Detailed skill analytics beyond MVP-013, advanced decay visualizations, elaborate mastery, promotion, attribute rank and constellation animations | — |
 | Campaigns | — | Sequels and series, personalized recommendations, elaborate completion animations | — |
 | Achievements | Expanded library, enhanced unlock celebrations | Complex behavioral conditions, elaborate animations | — |
 | Vision | — | Elaborate history visualizations | — |
@@ -321,7 +315,6 @@ Approved option C: balanced, player-value-driven prioritization. Balance practic
 | Profile | Enhanced RPG styling | Advanced statistical visualizations | Customizable layouts |
 | Notifications | Push notifications (including decay warnings), background scheduling, custom reminder times | — | — |
 | Dashboard | — | Advanced interactive visualizations, elaborate animations | Customizable layouts, personalized widgets |
-| Promotion recommendations | — | Advanced personalized recommendations | — |
 
 The existing individual priority assignments are approved under MVP-019; MVP-021 adds elaborate attribute rank and constellation animations to P2 and clarifies which basic history capabilities are P0. Enhanced celebrations mean polish beyond P0 basic celebrations; elaborate animations remain P2. Expanded quest content means additions beyond the approved starter library. Skill level history remains P0; only additional skill-specific analytics are deferred. Automatic activity detection, timers and wearables are unapproved future candidates, not commitments.
 
@@ -338,8 +331,8 @@ Approved option B: playable evolutionary increments. Each increment delivers a u
 | 1 | Awakening | Passwordless authentication, basic character creation, one-time quests, XP, character and attribute leveling, attribute rank progression and stage unlock state, immediate completion undo, basic Status/dashboard, authoritative transactions and historical preservation |
 | 2 | Discipline | Recurring and repeatable quests, all completion methods, attribute decay and warnings, difficulty reassessment, elapsed-time reconciliation, read-only offline access; extend undo to recurrence and decay-related effects |
 | 3 | Mastery | Custom skills, skill progression, mastery titles; extend undo to skill progression and mastery changes |
-| 4 | Ascension | Character ranks, promotion challenges; extend undo to rank advancement |
-| 5 | Conquest | Custom campaigns, campaign templates, campaign progression; extend undo to campaign outcomes |
+| 4 | Conquest | Custom campaigns, campaign templates, campaign progression and undo of campaign outcomes |
+| 5 | Ascension | Automatic rank advancement from character level and campaign completion, including progress display, reminders and undo of rank advancement |
 | 6 | Discovery | Achievement system, rarity tiers, collectible badges; extend undo to achievement unlocks |
 | 7 | Purpose | Character vision, evolution history, quest template library, personalized recommendations |
 | 8 | Legacy | Historical analytics, complete character profile, lifetime statistics, attribute detail history graph and timeline with approved periods and filters |

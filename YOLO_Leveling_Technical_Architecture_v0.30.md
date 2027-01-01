@@ -4,7 +4,7 @@ Version: 0.30
 Status: Foundational decisions complete; implementation validation pending
 
 ## Purpose
-Document approved technical architecture decisions for the nine playable MVP increments. Existing game mechanics, game design and MVP scope remain unchanged.
+Document approved technical architecture decisions for the nine playable MVP increments. Gameplay rules follow the game design and MVP scope.
 
 ## Decision process
 Evaluate alternatives, trade-offs, implementation effort and suitability for solo development. Recommendations are provisional until explicitly approved.
@@ -104,6 +104,13 @@ Evaluate alternatives, trade-offs, implementation effort and suitability for sol
 - Preserve original awarded XP and historical outcomes under the rules in effect at the time; do not silently rewrite history after rule or quest changes.
 - Introduce historical persistence during Awakening and expand alongside each gameplay system.
 - Full event sourcing is not adopted. Record types, snapshot granularity, retention, account deletion and rule versioning remain pending.
+
+#### Applying TA-010 through TA-012 to character ranks
+
+- Track the earned rank and whether a campaign has completed during that rank. Associate credit with the rank held at completion, even for campaigns started earlier. Use the ordered completion history so a timestamp tie cannot assign the same campaign to two ranks.
+- In the same locked transaction, apply quest XP and campaign changes, then evaluate both requirements for the next rank under the applicable rule version. Award at most one rank, reset its campaign progress and record the transition. A retry must return the original result without another award or duplicate message.
+- Include the prior rank and campaign credit in undo state. Undo restores that state along with the triggering quest and its effects. If an earlier campaign supplied credit and the undone quest only supplied the level, retain that earlier credit.
+- Derive the next threshold and outstanding requirements from authoritative state. No separate promotion command or special quest is needed.
 
 ### TA-013 — Time-based gameplay processing
 **Approved: B — On-demand processing.**

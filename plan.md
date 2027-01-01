@@ -82,7 +82,7 @@ Implement typed modules for:
 - Quests and quest instances
 - Recurrence
 - Skills
-- Character and attribute ranks
+- Character and attribute ranks, including campaign credit for the current character rank
 - Campaigns
 - Achievements
 - Vision and priorities
@@ -102,7 +102,7 @@ Implement typed configuration for:
 - Attribute leveling formula
 - Skill leveling formula
 - Attribute grace, decay, and warning rules
-- Rank and mastery thresholds
+- Rank and mastery thresholds and a versioned campaign requirement of one completion per character rank advancement
 - Attribute rank and constellation mappings
 
 Attach a rule version to all authoritative calculations and history.
@@ -161,7 +161,7 @@ Persist:
 - Actual completion time
 - Rule and quest configuration versions
 - Quest snapshots
-- Level/rank transitions
+- Level/rank transitions and prior campaign credit for rank undo
 - Recurrence and campaign changes
 - Achievement unlocks
 - Undo relationships and finality state
@@ -369,15 +369,7 @@ Validation: level boundaries, independent parent decay, permanent mastery, and u
 
 ## 8. Character ranks and campaigns
 
-### T-029. Implement character ranks and promotions
-
-Implement ten ranks and eligibility at levels 4, 10, 18, 28, 40, 60, 84, 112, and 144. Add customizable promotion quests/templates and rank-specific challenge structures. Award rank only after promotion completion.
-
-Relevant requirements: FR-093 through FR-100.
-
-Validation: ordinary quest use remains available while promotion is pending; rank is permanent after undo end.
-
-Promotion templates and challenge validation remain open until clarified.
+Implement T-030 and T-031 before T-029 so promotion can use ordinary campaign completions.
 
 ### T-030. Implement campaign creation and membership
 
@@ -396,6 +388,14 @@ Implement equal quest weighting, proportional partial progress, completion at 10
 Relevant requirements: FR-107 through FR-115.
 
 Validation: progress, archive, restore, delete, completion summary, and undo reversal cases pass.
+
+### T-029. Implement character ranks and promotions
+
+Start at Awakened. Automatically grant the next rank once the character reaches its level threshold (4, 10, 18, 28, 40, 60, 84, 112, 144) and finishes one ordinary campaign during the current rank. Evaluate both conditions together after each completion. Count campaigns when they finish, even if started at an earlier rank. Allow either order and clear credit on advancement. Show both requirements, integrate campaign reminders with T-038 and celebrate promotion.
+
+Relevant requirements: FR-093 through FR-100, FR-148 and FR-149. Depends on T-030 and T-031.
+
+Validation: test both orders, simultaneous completion, campaigns started earlier, no carryover or skipped ranks, continued leveling, retry, immediate undo of rank and credit, permanence after finality and uncapped play at Eternal.
 
 ---
 
@@ -466,7 +466,7 @@ Validation: reports retain original XP and dates; no streak, judgment, or compar
 Generate and persist messages for:
 
 - Character and attribute advancement
-- Promotion eligibility
+- Automatic rank advancement and occasional reminders while a campaign is outstanding, including at the level threshold
 - Skill mastery
 - Achievement unlock
 - Campaign completion
@@ -563,7 +563,6 @@ Before implementation acceptance, finalize these items in versioned specificatio
 | Recurrence      | Exact boundaries and timezone transitions                                                                    |
 | XP precision    | Fractional allocation and rounding                                                                           |
 | Decay precision | Initial timer, elapsed-day boundaries, grace changes, and warning rounding                                   |
-| Promotions      | Templates, rank challenge structures, validation, and overlapping thresholds                                 |
 | Skills          | Edit/delete behavior and parent changes                                                                      |
 | Campaigns       | Empty campaigns, membership changes, archive/delete behavior, and summary calculations                       |
 | Content         | Templates, achievement conditions/rarity, mastery badges, introduction, and constellation artwork            |
@@ -581,6 +580,6 @@ Deferred features remain outside this plan.
 3. T-015 through T-021 — quest discovery, recurrence, completion, and reassessment
 4. T-022 through T-025 — character and attribute progression
 5. T-026 through T-028 — skills and mastery
-6. T-029 through T-033 — ranks, campaigns, achievements, and vision
+6. T-030, T-031, T-029, T-032, T-033 — campaigns, ranks, achievements, and vision
 7. T-034 through T-041 — navigation, views, messages, offline, and UX
 8. T-042 through T-044 — acceptance coverage and release hardening

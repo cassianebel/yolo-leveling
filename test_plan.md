@@ -167,13 +167,13 @@ This plan defines acceptance criteria for the 160 MVP functional requirements FR
 | ID | Acceptance criteria |
 | --- | --- |
 | FR-093 | The ten ranks exist in order starting Awakened and continuing Seeker, Pathfinder, Adept, Vanguard, Paragon, Ascendant, Sovereign, Transcendent, Eternal. |
-| FR-094 | At character levels 4, 10, 18, 28, 40, 60, 84, 112, and 144 the next rank becomes promotion-eligible but is not awarded automatically. |
-| FR-095 | The player can customize a suggested promotion quest or create a rank-appropriate promotion quest. |
-| FR-096 | Promotion challenge structures vary appropriately for earlier, intermediate, and advanced ranks. |
-| FR-097 | Successful completion of the required promotion quest grants the next rank and displays a promotion celebration. |
+| FR-094 | For levels 4, 10, 18, 28, 40, 60, 84, 112 and 144, verify campaign credit alone one level below and level alone at threshold both leave rank unchanged. Meeting the other condition promotes immediately. |
+| FR-095 | A custom campaign or a campaign from a template qualifies, including one started at a prior rank. No special challenge is requested. |
+| FR-096 | Finish two campaigns before level 4. At level 4 earn Seeker with 0/1 toward Pathfinder. At level 10 require a new campaign. History retains both earlier completions. |
+| FR-097 | If the final campaign quest also reaches the threshold, grant and celebrate one rank exactly once, including on retry. At level 12 an Awakened player needs two distinct sequential completions to reach Pathfinder. |
 | FR-098 | Ordinary quests and character XP/leveling remain available while promotion is pending and no attribute-level gate is imposed. |
-| FR-099 | Earned character ranks remain retained after quest undo ends, inactivity, decay, or missed quests. |
-| FR-100 | Current rank, next threshold, and promotion eligibility are displayed; Eternal or later levels do not end or cap gameplay. |
+| FR-099 | Undo the triggering quest and verify prior rank and credit return, including 1/1 when an earlier campaign qualified. Undoing a campaign completion that supplied the only credit restores 0/1. After finality, inactivity, decay and missed quests never demote. |
+| FR-100 | Show current rank, next threshold and 0/1 or 1/1 campaign progress. At Eternal no further requirements or rank reminders appear and leveling continues. |
 
 ### 3.11 Campaigns
 
@@ -225,7 +225,7 @@ This plan defines acceptance criteria for the 160 MVP functional requirements FR
 | --- | --- |
 | FR-130 | The Status destination opens by default immediately after initial character creation and valid subsequent launches where appropriate. |
 | FR-131 | Primary navigation provides Status, Quests, Log, Skills, and Campaigns; Log opens quick activity recording. |
-| FR-132 | Overview access includes identity, rank, level, character XP, attributes, quests, campaign progress, warnings/reminders, promotion eligibility, and recent accomplishments. |
+| FR-132 | Overview access includes identity, rank, level, character XP, attributes, quests, campaign progress, warnings/reminders, next-rank progress, and recent accomplishments. |
 | FR-133 | Status shows an interactive wheel with all seven named animal constellations and numerical level around the character level. |
 | FR-134 | Selecting any constellation opens the matching attribute detail view. |
 | FR-135 | Attribute detail includes separate Overview, associated Skills, and History sections. |
@@ -251,8 +251,8 @@ This plan defines acceptance criteria for the 160 MVP functional requirements FR
 
 | ID | Acceptance criteria |
 | --- | --- |
-| FR-148 | In-app messages are generated for character/attribute advances, promotion eligibility, mastery, achievements, and campaign completion. |
-| FR-149 | Actionable reminders are generated for approaching decay, scheduled quests, approaching deadlines, and pending reassessment. |
+| FR-148 | In-app messages are generated for character/attribute advances, rank advancement, mastery, achievements, and campaign completion. |
+| FR-149 | Verify decay, schedule, deadline and reassessment reminders. With reminders enabled, show occasional campaign reminders during a rank and one at the level threshold if still needed. Suppress them when already credited or disabled. Retrying the threshold event must not duplicate the reminder. |
 | FR-150 | A persistent message center retains and allows access to generated system messages. |
 | FR-151 | Notification category preferences can be changed for supported in-app categories and persist for later events. |
 | FR-152 | The app sends no unsolicited motivational messages or proactive quest recommendation notifications. |

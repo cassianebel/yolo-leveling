@@ -287,13 +287,13 @@ _Sources: GM-006, GM-041–GM-048; GD-030–GD-031, GD-040; MVP-007, MVP-021. Th
 | ID     | Scope | Requirement                                                                                                                                                                               |
 | ------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-093 | MVP   | The system MUST support the ten named character ranks specified in the Character Rank table, starting with Awakened.                                                                      |
-| FR-094 | MVP   | The system MUST unlock eligibility for the next rank's promotion quest when the character reaches its specified level threshold, without automatically awarding that rank.                |
-| FR-095 | MVP   | The system MUST allow the player to customize a suggested promotion quest or create their own rank-appropriate promotion quest.                                                           |
-| FR-096 | MVP   | The system MUST provide varied promotion challenge structures appropriate to earlier, intermediate and advanced ranks.                                                                    |
-| FR-097 | MVP   | The system MUST grant the next character rank upon successful completion of its required promotion quest and present a promotion celebration.                                             |
-| FR-098 | MVP   | The system MUST allow ordinary quests and character leveling to continue while a promotion quest is pending. No separate attribute-level requirement applies.                             |
-| FR-099 | MVP   | The system MUST permanently retain earned character ranks after the applicable quest undo opportunity ends, regardless of inactivity, attribute decay or missed quests.                   |
-| FR-100 | MVP   | The system MUST display current character rank, the next rank threshold where applicable and promotion eligibility. Achieving Eternal MUST NOT end gameplay or cap character progression. |
+| FR-094 | MVP   | The system MUST track the next rank’s minimum character level and one campaign completion during the current rank. Either may be satisfied first. |
+| FR-095 | MVP   | The system MUST count any ordinary campaign completed during the current rank, including one started earlier. No dedicated promotion quest or campaign is required. |
+| FR-096 | MVP   | The system MUST start each rank with zero campaign credit. Extra completions during one rank MUST NOT count toward later ranks. |
+| FR-097 | MVP   | The system MUST automatically grant and celebrate exactly the next rank when both requirements are met, including when one quest satisfies both. Surpassing multiple level thresholds MUST NOT skip ranks. |
+| FR-098 | MVP   | The system MUST allow ordinary quests and character leveling to continue while either rank requirement is outstanding. No separate attribute-level requirement applies.                             |
+| FR-099 | MVP   | Immediate quest undo MUST restore the prior rank and campaign credit. After the undo window closes, earned ranks MUST remain permanent regardless of inactivity, decay or missed quests. |
+| FR-100 | MVP   | The system MUST display current rank, next level threshold and campaign progress (0/1 or 1/1). At Eternal, it MUST omit next-rank requirements and allow continued leveling and play. |
 
 #### Character ranks
 
@@ -310,7 +310,7 @@ _Sources: GM-006, GM-041–GM-048; GD-030–GD-031, GD-040; MVP-007, MVP-021. Th
 | Transcendent |                       112 |
 | Eternal      |                       144 |
 
-_Sources: GM-049–GM-052, GM-069; GD-025–GD-029; MVP-008._
+_Sources: GM-049–GM-052, GM-069; GD-025–GD-029; MVP-008, MVP-009._
 
 ### 11. Campaigns
 
@@ -368,7 +368,7 @@ _Sources: GM-062–GM-063, GM-070, GM-077; GD-041–GD-044, GD-046; MVP-011, MVP
 | ------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-130 | MVP   | Following initial character creation, the system MUST use Status as the default launch destination.                                                                                                                                                                 |
 | FR-131 | MVP   | The system MUST provide primary destinations for Status, Quests, Log, Skills and Campaigns, with Log serving as a quick activity-recording action.                                                                                                                  |
-| FR-132 | MVP   | The system MUST provide access to an overview of character identity, rank, level, character XP, attribute progression, current and available quests, active campaign progress, actionable warnings and reminders, promotion eligibility and recent accomplishments. |
+| FR-132 | MVP   | The system MUST provide access to an overview of character identity, rank, level, character XP, attribute progression, current and available quests, active campaign progress, actionable warnings and reminders, progress toward the next rank and recent accomplishments. |
 | FR-133 | MVP   | The Status screen MUST present an interactive celestial wheel containing all seven animal constellations around the central character level, displaying each attribute's name and numerical level.                                                                  |
 | FR-134 | MVP   | Selecting a constellation MUST open the corresponding attribute detail view.                                                                                                                                                                                        |
 | FR-135 | MVP   | The attribute detail view MUST provide separate overview, associated skills and progression history sections.                                                                                                                                                       |
@@ -398,8 +398,8 @@ _Sources: GM-060, GM-065, GM-068–GM-069; GD-045; MVP-013, MVP-015; TA-012, TA-
 
 | ID     | Scope | Requirement                                                                                                                                                                                 |
 | ------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-148 | MVP   | The system MUST generate in-app messages for character and attribute level advancement, rank promotion eligibility, skill mastery advancement, achievement unlocks and campaign completion. |
-| FR-149 | MVP   | The system MUST generate actionable in-app reminders for approaching attribute decay, scheduled quests, approaching quest deadlines and pending difficulty reassessment.                    |
+| FR-148 | MVP   | The system MUST generate in-app messages for character and attribute level advancement, rank advancement, skill mastery advancement, achievement unlocks and campaign completion. |
+| FR-149 | MVP   | The system MUST remind players about approaching attribute decay, scheduled quests, approaching deadlines and pending difficulty reassessment. While a campaign is still needed for the next rank, it MUST give occasional in-app reminders, including at the level threshold, subject to notification preferences. |
 | FR-150 | MVP   | The system MUST provide a persistent in-app message center where the player can access system messages.                                                                                     |
 | FR-151 | MVP   | The system MUST allow the player to configure in-app notification category preferences.                                                                                                     |
 | FR-152 | MVP   | The system MUST NOT send unsolicited motivational messages or proactive quest recommendation notifications.                                                                                 |
@@ -436,7 +436,6 @@ The following items require clarification before their detailed requirements or 
 - **Recurrence:** Supported simple calendar patterns, exact period boundaries and device time-zone transitions; advanced schedules, custom week starts, overdue retention and recurrence endpoints remain deferred.
 - **XP:** Fractional XP precision and rounding, including how to preserve the attribute XP budget after allocation.
 - **Attribute maintenance:** Exact initial timer timestamp, daily decay processing boundaries, changes in grace periods when levels change, processing multiple elapsed days, and fractional warning timing.
-- **Promotions:** Specific challenge templates, early/intermediate/advanced rank boundaries, challenge validation and the behavior when multiple promotion thresholds are reached before earlier promotion quests are completed.
 - **Skills:** Skill detail and management workflows, including edit/delete behavior, parent attribute changes and historical effects.
 - **Campaigns:** Empty campaigns, adding/removing/moving quests, editing active campaigns, treatment of associated quests during archive/restore/delete, and detailed partial-progress and accomplishment-summary calculations.
 - **Content:** Exact template library contents, achievement names, rarity assignments and unlock conditions, mastery badge thresholds, introductory chapter content and constellation artwork for each rank.
