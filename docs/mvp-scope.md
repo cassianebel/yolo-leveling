@@ -166,15 +166,16 @@ All approved campaign rules remain unchanged; campaigns award no additional XP. 
 Approved option B: diverse starter achievement library.
 
 ### P0
-- Automatic achievement detection and unlocking, hidden achievements until unlocked, collectible badges, collection counter and basic unlock celebrations.
+- Show locked visible achievements with names, descriptions, requirements, rarity, progress and locked badge artwork. Show one generic locked placeholder for each secret achievement.
+- Unlock automatically, reveal full details, rarity, collectible badge and unlock date, and show a basic celebration. Count earned achievements against all available achievements, including secrets.
 - All seven approved rarity tiers and rarity-based badge styling.
 - Starter achievements across all seven planned categories, including progression milestones, basic behavioral achievements and skill mastery achievements.
-- Introductory journey achievement (P0, confirmed by MVP-014).
+- Secret introductory journey achievement (P0, confirmed by MVP-014).
 
 ### Later implementation (see approved backlog)
 - Expanded achievement library, complex behavioral unlock conditions and elaborate achievement animations.
 
-The proposed 28 achievements, category names, individual unlock conditions and badge artwork remain unfinalized. Rarity and badges do not affect progression.
+The proposed 28 achievements, category names, visibility mix, individual unlock conditions and badge artwork remain unfinalized. Rarity and badges do not affect progression.
 
 ## MVP-011 — Character vision
 
@@ -333,7 +334,7 @@ Approved option B: playable evolutionary increments. Each increment delivers a u
 | 3 | Mastery | Custom skills, skill progression, mastery titles; extend undo to skill progression and mastery changes |
 | 4 | Conquest | Custom campaigns, campaign templates, campaign progression and undo of campaign outcomes |
 | 5 | Ascension | Automatic rank advancement from character level and campaign completion, including progress display, reminders and undo of rank advancement |
-| 6 | Discovery | Achievement system, rarity tiers, collectible badges; extend undo to achievement unlocks |
+| 6 | Discovery | Visible achievements, secret placeholders, rarity tiers, collectible badges and undo of achievement unlocks |
 | 7 | Purpose | Character vision, evolution history, quest template library, personalized recommendations |
 | 8 | Legacy | Historical analytics, complete character profile, lifetime statistics, attribute detail history graph and timeline with approved periods and filters |
 | 9 | Immersion | Complete constellation-first Status and primary navigation, all constellation visual stages and basic rank celebrations, system message center, notification preferences, narrative onboarding, completed data export and account deletion, reduced-motion support and final polish |

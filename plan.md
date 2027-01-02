@@ -86,7 +86,7 @@ Implement typed modules for:
 - Skills
 - Character and attribute ranks, including campaign credit for the current character rank
 - Campaigns
-- Achievements
+- Achievement definitions and typed collection entries for visible locked, secret locked and unlocked achievements
 - Vision and priorities
 - System messages
 - Command payload and result contracts
@@ -407,11 +407,15 @@ Validation: test both orders, simultaneous completion, campaigns started earlier
 
 ### T-032. Implement achievement evaluation and collection
 
-Store achievement definitions in versioned seed data so content can change independently of engine code. Implement typed achievement evaluators, hidden undiscovered data, seven rarity tiers, automatic unlocking, permanent badges, basic celebrations, and collection totals.
+Store definitions in versioned seed data. Assign visible or secret status independently of the seven rarity tiers. Keep the introductory achievement secret. Evaluate unlocks automatically on the server and return only the collection entries the player may see.
+
+- Show a locked visible entry with its name, description, requirements, rarity, progress and locked badge artwork.
+- Send one generic placeholder per locked secret. Keep identifying details and progress out of client responses, bundled assets that reveal secrets and offline caches.
+- On unlock, replace the entry with full details, rarity, badge and unlock date. Celebrate once and update the earned count. Include all available secrets in the total from the start.
 
 Relevant requirements: FR-116 through FR-123.
 
-Validation: undiscovered achievements reveal no metadata/progress; unlock is permanent after undo end and has no gameplay bonus.
+Verify both visibility modes before and after unlock, retry and immediate undo. Check the mobile response, cached view and collection counts. Badges remain permanent after finality and confer no gameplay bonus.
 
 Starter content and unlock conditions remain open until finalized.
 

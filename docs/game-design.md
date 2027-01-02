@@ -4,6 +4,9 @@
 
 **Date:** December 21, 2026  
 **Rank rules amended January 1, 2027**
+
+**Achievement visibility amended January 2, 2027**
+
 **Status:** Living document
 
 **Purpose:** Record confirmed game mechanics and distinguish them from decisions still to be made.
@@ -394,7 +397,7 @@ The game includes built-in achievements that automatically unlock when predeterm
 
 ### GM-058 | Achievement visibility
 
-All achievements are hidden until unlocked through gameplay. Names, unlock requirements and individual progress are not visible beforehand. Unlocked achievements become visible in the player’s achievement collection. The collection displays unlocked and total available achievement counts, without locked placeholders (GD-032). Unlocked achievements have predefined rarity classifications (GD-033, GD-034).
+Each achievement has a visibility setting independent of its rarity. Visible achievements give players goals to pursue. Secret achievements preserve the surprise of discovery. Both unlock automatically under the same rules. The library can mix them in any proportion (GD-032).
 
 ### GM-059 | Achievement rewards
 
@@ -406,7 +409,7 @@ The game tracks activity patterns, quest completion rates and participation tren
 
 ### GM-061 | Reward currency
 
-The game does not include an in-game currency or virtual economy. Rewards rely on XP, character progression, ranks, skill mastery, campaign completions, hidden achievements and cosmetic unlocks. No currency earning, spending or reward shop mechanics apply.
+The game does not include an in-game currency or virtual economy. Rewards rely on XP, character progression, ranks, skill mastery, campaign completions, achievements and cosmetic unlocks. No currency earning, spending or reward shop mechanics apply.
 
 ### GM-062 | Character vision and development priorities
 
@@ -450,7 +453,7 @@ All core game mechanics are accessible from level 1. The narrative-driven introd
 
 ### GM-072 | Introductory quest rewards
 
-Completing the introductory journey unlocks a hidden introductory achievement in the form of a collectible badge (GD-035). App configuration and tutorial-only activities do not award XP. Real-world activities completed during the introduction earn their normal XP. The achievement name, specific unlock requirements and badge design remain undecided.
+Completing the introductory journey unlocks a secret introductory achievement in the form of a collectible badge (GD-035). App configuration and tutorial-only activities do not award XP. Real-world activities completed during the introduction earn their normal XP. The achievement name, specific unlock requirements and badge design remain undecided.
 
 ### GM-073 | Character representation
 
@@ -664,11 +667,19 @@ Mastery recognition is permanent, and numerical skill levels remain unlimited. T
 
 ### GD-032 | Achievement discovery
 
-The achievement collection displays the number of unlocked achievements relative to the total available (GM-058). Undiscovered achievements remain completely hidden, including names, icons, requirements and individual progress. No locked placeholders are displayed.
+The collection counts each available achievement once, including locked secrets. Show the number earned out of that total (GM-058).
+
+| Collection entry | What the player sees |
+| --- | --- |
+| Visible, locked | Name, description, unlock requirements, rarity, individual progress and locked badge artwork |
+| Secret, locked | A generic lock and “Secret Achievement” label with no identifying details or progress |
+| Unlocked, either visibility | Full details, rarity, earned badge and unlock date |
+
+Unlocking replaces the locked entry in place and increases the earned count. Immediate undo restores the previous collection state, including any prior progress or secret placeholder (GM-069).
 
 ### GD-033 | Achievement rarity
 
-Achievements use traditional RPG rarity classifications based on predefined unlock difficulty, not comparative player statistics. Each achievement has its own rarity; progressive achievement series are not required. Undiscovered achievements retain hidden rarity (GM-058, GD-032). Official rarity names and tier count are defined in GD-034; detailed classification criteria remain undecided.
+Achievements use traditional RPG rarity classifications based on predefined unlock difficulty, not comparative player statistics. Each achievement has its own rarity; progressive achievement series are not required. Only locked secret achievements conceal their rarity (GM-058, GD-032). Official rarity names and tier count are defined in GD-034; detailed classification criteria remain undecided.
 
 ### GD-034 | Achievement rarity tiers
 
@@ -680,7 +691,7 @@ Collectible achievement badges only are approved (GM-059). Badges represent acco
 
 ### GD-036 | Achievement library structure
 
-A diverse built-in achievement library is approved (GM-057). It combines progression milestones, behavioral patterns, dedication, exploration and unique accomplishments. Seven proposed categories are Character Evolution, Attribute Development, Skill Mastery, Quest Accomplishments, Campaign Conquest, Dedication and Hidden Wonders. Category names, individual achievements and unlock conditions remain to be finalized. Existing hidden discovery, rarity and badge-only reward rules remain unchanged (GD-032 through GD-035).
+A diverse built-in achievement library is approved (GM-057). It combines progression milestones, behavioral patterns, dedication, exploration and unique accomplishments. Seven proposed categories are Character Evolution, Attribute Development, Skill Mastery, Quest Accomplishments, Campaign Conquest, Dedication and Hidden Wonders. Category names, individual achievements and unlock conditions remain to be finalized. Apply the visibility, rarity and badge rules in GD-032 through GD-035.
 
 ### GD-037 | Campaign creation
 
@@ -871,7 +882,7 @@ Constellation-first hierarchy is approved. The celestial wheel is the dominant v
 - [ ] Campaign template library and future personalized campaign recommendation implementation (GD-037).
 - [ ] Campaign celebration visual designs and summary statistical aggregation rules (GD-039), collectible achievements, empty campaigns, moving quests between campaigns, campaign series organization, sequel implementation timing, and associated quest handling during archival, restoration and deletion (GM-053 through GM-056, GM-064 through GM-068), and other supporting mechanics.
 
-- [ ] Individual built-in achievements, category names and unlock conditions (GM-057, GD-036), detailed rarity classification criteria (GD-033, GD-034), badge visual designs (GM-059, GD-035).
+- [ ] Individual built-in achievements, visibility assignments, category names and unlock conditions (GM-057, GD-036), detailed rarity classification criteria (GD-033, GD-034), badge visual designs (GM-059, GD-035).
 
 - [ ] Historical progression and consistency metrics, reporting periods and visualizations (GM-060, GD-045).
 

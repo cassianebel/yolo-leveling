@@ -340,8 +340,8 @@ _Sources: GM-053–GM-056, GM-064–GM-069; GD-037–GD-039; MVP-009._
 | ------ | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-116 | MVP   | The system MUST provide a diverse built-in starter achievement library spanning progression milestones, behavioral accomplishments, dedication, exploration and unique accomplishments. |
 | FR-117 | MVP   | The system MUST automatically unlock an achievement when its predefined conditions are satisfied without requiring manual claiming or player-created achievement definitions.           |
-| FR-118 | MVP   | The system MUST hide undiscovered achievements, including their names, requirements, icons, rarity and individual progress.                                                             |
-| FR-119 | MVP   | The system MUST display the unlocked achievement collection and the number of achievements unlocked relative to the total available, without locked placeholders.                       |
+| FR-118 | MVP   | For each locked visible achievement, the system MUST show its name, description, unlock requirements, rarity, individual progress and locked badge artwork. For each locked secret, the system MUST show only a generic locked placeholder and MUST withhold those details from the mobile client. |
+| FR-119 | MVP   | The collection MUST show the unlocked count against the total available, including secrets. Unlocking either kind MUST replace its locked entry with full details, rarity, earned badge and unlock date without changing the total. |
 | FR-120 | MVP   | The system MUST assign each achievement one of seven predefined rarity tiers: Common, Uncommon, Rare, Epic, Legendary, Mythic or Divine.                                                |
 | FR-121 | MVP   | The system MUST award a collectible badge and present a basic unlock celebration when an achievement is earned, styling badges according to rarity.                                     |
 | FR-122 | MVP   | The system MUST treat achievement badges and rarity as cosmetic recognition without XP bonuses, decay modifiers or other gameplay advantages.                                           |
@@ -438,7 +438,7 @@ The following items require clarification before their detailed requirements or 
 - **Attribute maintenance:** Exact initial timer timestamp, daily decay processing boundaries, changes in grace periods when levels change, processing multiple elapsed days, and fractional warning timing.
 - **Skills:** Skill detail and management workflows, including edit/delete behavior, parent attribute changes and historical effects.
 - **Campaigns:** Empty campaigns, adding/removing/moving quests, editing active campaigns, treatment of associated quests during archive/restore/delete, and detailed partial-progress and accomplishment-summary calculations.
-- **Content:** Exact template library contents, achievement names, rarity assignments and unlock conditions, mastery badge thresholds, introductory chapter content and constellation artwork for each rank.
+- **Content:** Exact template library contents, achievement names, visibility and rarity assignments, and unlock conditions, mastery badge thresholds, introductory chapter content and constellation artwork for each rank.
 - **Vision:** Default priority values, version-saving conditions and recommendation ordering.
 - **Analytics and navigation:** Metric definitions, default filters and periods, current screen-level requirements not yet recorded in the design document, and final detail view organization.
 - **Notifications:** Exact warning and reminder timing, message wording, category defaults and preference behavior.

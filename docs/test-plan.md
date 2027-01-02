@@ -34,7 +34,7 @@ Use the [MVP roadmap](mvp-scope.md#mvp-020--development-increments-and-implement
 | 3. Mastery | FR-084–092, 041–046 | Verify skill selection, full parent XP allocation, mastery progression, skill views, achievement evaluation and undo. |
 | 4. Conquest | FR-101–115 | Verify custom and template campaigns, exclusive membership, equal weighting, completion summaries, archive, restore, deletion and undo. Resolve open calculation rules before acceptance. |
 | 5. Ascension | FR-093–100, 148–149 | Complete the campaign and level requirements in either order or together. Check reminders, exactly one promotion, no carryover, retry and restoration of rank and campaign credit on undo. |
-| 6. Discovery | FR-116–123 | Verify hidden achievements, automatic unlocks, rarity badges, collection totals, celebrations and undo. |
+| 6. Discovery | FR-116–123 | Verify visible progress, secret placeholders, automatic unlocks, rarity badges, counts, celebrations and undo. |
 | 7. Purpose | FR-017–025, 124–129 | Verify vision history, priorities, template search and customization, saved choices and recommendation order against approved content. |
 | 8. Legacy | FR-006, 132, 135–147 | Verify profile and lifetime statistics, level and activity charts, period selectors, attribute detail tabs and filtered history against original records. |
 | 9. Immersion | FR-008–009, 011–012, 130–134, 141, 148–152, 160 | Verify navigation, constellation stages, onboarding, messages, preferences, accessibility, reduced motion, account export, deletion and retention disclosures. Run the full release suite. |
@@ -221,12 +221,12 @@ For gameplay changes, check authorization, cross-account isolation, direct-write
 | --- | --- |
 | FR-116 | A diverse starter achievement library covers progression, behavior, dedication, exploration, and unique accomplishments. |
 | FR-117 | Predefined achievement conditions unlock automatically and require no player claim or custom achievement creation. |
-| FR-118 | Undiscovered achievements expose no name, requirement, icon, rarity, or individual progress. |
-| FR-119 | The unlocked collection is shown with unlocked count and total available count and has no locked placeholders. |
+| FR-118 | A locked visible entry shows its name, description, requirements, rarity, progress and locked artwork. Advance it and verify progress updates. A locked secret shows only a generic placeholder. Check that the response and offline cache omit secret details, identifying asset references and progress. |
+| FR-119 | Start with one locked visible and one locked secret achievement. Verify 0/2, then 1/2 and 2/2 as they unlock in either order. Each replaces its entry with full details, rarity, badge and unlock date. Retrying adds no duplicate. |
 | FR-120 | Every achievement has Common, Uncommon, Rare, Epic, Legendary, Mythic, or Divine rarity. |
 | FR-121 | Earning an achievement grants a collectible badge and basic celebration styled for the achievement's rarity. |
 | FR-122 | Badges and rarity provide cosmetic recognition only, with no XP, decay, or gameplay advantage. |
-| FR-123 | Unlocked achievements remain permanently earned after the applicable immediate quest undo opportunity ends. |
+| FR-123 | Immediate undo restores the previous count and visible progress or secret placeholder, including in the refreshed cache. After the undo opportunity closes, earned badges and unlock dates persist. |
 
 ### 3.13 Character vision and priorities
 
@@ -311,7 +311,7 @@ For a release candidate, execute:
 4. Attribute grace, decay, recovery, and permanent-rank/constellation behavior.
 5. Difficulty reassessment after 9, 10, and 11 completions.
 6. Campaign add/count/progress/archive/delete/complete scenarios.
-7. Achievement discovery/hiding/unlocking and rarity checks.
+7. Visible progress, secret placeholders, unlocks, rarity, collection counts and immediate undo.
 8. Offline/online retry, duplicate submission, and atomic failure scenarios.
 9. Multiple timezone and calendar-boundary scenarios.
 10. Reduced-motion and navigation/accessibility smoke tests.
